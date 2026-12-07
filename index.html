@@ -78,6 +78,31 @@ header,.hazard,.foot{flex:0 0 auto}
  #app[data-view="round"] .round-actions{margin-top:8px}
 }
 @media(max-width:850px){#app[data-view="rules"] .rules-simple{grid-template-columns:1fr;grid-template-rows:auto;gap:15px}#app[data-view="rules"] .practice-rule{grid-column:auto}#app[data-view="intro"] .intro-copy{max-width:100%}#app[data-view="intro"] .hero.intro h1{font-size:clamp(42px,8.5vw,80px)}#app[data-view="close"] .rules{grid-template-columns:1fr}.foot{padding-right:125px}}
+
+/* Rules screen: keep every rule and the start button in view on a landscape board. */
+@media(min-width:851px) {
+  .shell:has(#app[data-view="rules"]){padding-block:clamp(8px,1.2vh,16px)}
+  .shell:has(#app[data-view="rules"]) header{padding-bottom:8px}
+  .shell:has(#app[data-view="rules"]) .hazard{margin:10px 0 12px}
+  .shell:has(#app[data-view="rules"]) .foot{margin-top:10px}
+  #app[data-view="rules"]{gap:clamp(4px,.75vh,9px);justify-content:flex-start}
+  #app[data-view="rules"] h2{font-size:clamp(28px,min(3.2vw,5.2vh),48px);margin:4px 0 0}
+  #app[data-view="rules"] .rules-simple{flex:0 0 auto;grid-template-rows:auto auto auto;gap:clamp(10px,1.5vh,19px);margin:clamp(6px,1vh,12px) 0}
+  #app[data-view="rules"] .rule{padding:clamp(10px,1.8vh,22px) clamp(16px,2vw,32px);font-size:clamp(16px,min(1.7vw,2.85vh),25px);line-height:1.28}
+  #app[data-view="rules"] .rule p{line-height:1.28}
+  #app[data-view="rules"] .rule strong{margin:0 0 clamp(5px,.9vh,10px);font-size:1.12em}
+  #app[data-view="rules"] .rule strong span{width:clamp(28px,4.2vh,40px);height:clamp(28px,4.2vh,40px);font-size:clamp(15px,2.3vh,20px)}
+  #app[data-view="rules"] .actions.center{margin-top:3px;padding-bottom:4px}
+  #app[data-view="rules"] .actions .primary{font-size:clamp(16px,2.6vh,23px);padding:clamp(9px,1.3vh,15px) clamp(30px,5vw,70px)}
+}
+@media(min-width:851px) and (max-height:650px){
+  #app[data-view="rules"] .rule{padding:8px 16px;font-size:clamp(14px,2.6vh,18px)}
+  #app[data-view="rules"] .rules-simple{gap:8px;margin:4px 0}
+  #app[data-view="rules"] .rule strong span{width:25px;height:25px;font-size:14px}
+  #app[data-view="rules"] .rule strong{margin-bottom:4px}
+  #app[data-view="rules"] .actions .primary{padding:8px 30px}
+}
+/* Narrow displays retain their readable stacked layout, with natural scrolling if needed. */
 </style></head><body><div class="shell"><header><div class="brand"><span class="gear" aria-hidden="true">⚙</span><div>REKENWERKPLAATS<div class="tiny">Level 3 / Groep 8</div></div></div><div class="toolbar"><button class="btn small" data-action="intro">⌂ Start</button><button class="btn small" data-action="menu">▦ Scorebord</button><button class="btn small" data-action="fullscreen">⛶ Fullscreen</button></div></header><div class="hazard"></div><main id="app" aria-live="polite"></main><footer class="foot"><span>LEVEL 03 • REKENWERKPLAATS</span><span id="saveStatus">Stand wordt lokaal bewaard</span></footer></div><button class="music-control" id="soundBtn" data-action="sound" aria-label="Achtergrondmuziek aan of uit; geluidseffecten blijven actief" aria-pressed="true">♪ Muziek aan</button>
 <script>
 'use strict';
